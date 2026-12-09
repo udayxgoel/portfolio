@@ -106,7 +106,7 @@ export const DATA = {
     social: {
       Resume: {
         name: "Resume",
-        url: "https://drive.google.com/file/d/1AAiZTDjhcOW30X8qMeSOvIwHKzqeNB0l/view?usp=sharing",
+        url: "https://drive.google.com/file/d/13QXbM125HjkSM3ikt221wfVv55I1i3sa/view?usp=drive_link",
         icon: Icons.resume,
         navbar: true,
       },
