@@ -47,9 +47,6 @@ export default async function Page() {
   const portfolioProjects = projectPreviews.filter(
     (project) => project.isPortfolioProject,
   );
-  const skillsMid = Math.ceil(DATA.skills.length / 2);
-  const topSkills = DATA.skills.slice(0, skillsMid);
-  const bottomSkills = DATA.skills.slice(skillsMid);
 
   return (
     <main className="flex flex-col min-h-[100dvh] space-y-10 py-2">
@@ -166,52 +163,27 @@ export default async function Page() {
               My Skills
             </h2>
           </BlurFade>
-          <div className="relative overflow-hidden py-1">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent" />
-
-            <BlurFade delay={BLUR_FADE_DELAY * 10}>
-              <div className="skill-marquee skill-marquee-left mb-3 items-center">
-                {[...topSkills, ...topSkills].map((skill, idx) => (
-                  <div
-                    key={`${skill.name}-top-${idx}`}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-sm font-medium text-card-foreground shadow-2xs hover:border-border transition-colors"
-                  >
-                    <Image
-                      src={skill.logo}
-                      alt={`${skill.name} logo`}
-                      className="h-4 w-4 object-contain"
-                      loading="lazy"
-                      width={16}
-                      height={16}
-                    />
-                    <span>{skill.name}</span>
-                  </div>
-                ))}
-              </div>
-            </BlurFade>
-
-            <BlurFade delay={BLUR_FADE_DELAY * 10.5}>
-              <div className="skill-marquee skill-marquee-right items-center">
-                {[...bottomSkills, ...bottomSkills].map((skill, idx) => (
-                  <div
-                    key={`${skill.name}-bottom-${idx}`}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-sm font-medium text-card-foreground shadow-2xs hover:border-border transition-colors"
-                  >
-                    <Image
-                      src={skill.logo}
-                      alt={`${skill.name} logo`}
-                      className="h-4 w-4 object-contain"
-                      loading="lazy"
-                      width={16}
-                      height={16}
-                    />
-                    <span>{skill.name}</span>
-                  </div>
-                ))}
-              </div>
-            </BlurFade>
-          </div>
+          <BlurFade
+            delay={BLUR_FADE_DELAY * 10}
+            className="flex flex-wrap gap-2.5 py-1"
+          >
+              {DATA.skills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-card px-3 py-1.5 text-sm font-medium text-card-foreground shadow-2xs transition-colors hover:border-border"
+                >
+                  <Image
+                    src={skill.logo}
+                    alt={`${skill.name} logo`}
+                    className="h-4 w-4 object-contain"
+                    loading="lazy"
+                    width={16}
+                    height={16}
+                  />
+                  <span>{skill.name}</span>
+                </div>
+              ))}
+          </BlurFade>
         </div>
       </section>
 

@@ -6,7 +6,12 @@ import { cn } from "@/lib/utils";
 import { Github, Globe, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type KeyboardEvent, type MouseEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import { createPortal } from "react-dom";
 import Markdown from "react-markdown";
 
@@ -173,7 +178,7 @@ export function ProjectCard({
               {visibleTags.length > 0 ? (
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
-                    Technologies Used:
+                    Tech Used:
                   </p>
                   <div className="flex flex-wrap gap-1">
                     {visibleTags.map((tag) => (
@@ -213,112 +218,110 @@ export function ProjectCard({
 
       {activeModal && isMounted
         ? createPortal(
-            (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs px-4 py-6"
-          onClick={closeModal}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={modalTitleId}
-            className="scrollbar-hide max-h-[86vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-2xl"
-            onClick={stopCardClick}
-          >
-            <div className="mb-4 flex items-start justify-between gap-4">
-              <div>
-                <h3
-                  id={modalTitleId}
-                  className="text-xl font-semibold tracking-tight text-card-foreground"
-                >
-                  {activeModal === "skills" ? `${title} Skills` : title}
-                </h3>
-                {activeModal === "details" ? (
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Full project details
-                  </p>
-                ) : null}
-              </div>
-              <button
-                type="button"
-                onClick={closeModal}
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label="Close modal"
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs px-4 py-6"
+              onClick={closeModal}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={modalTitleId}
+                className="scrollbar-hide max-h-[86vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-2xl"
+                onClick={stopCardClick}
               >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            {activeModal === "details" ? (
-              <div className="space-y-4">
-                {(video || (image && !hasImageError)) && (
-                  <div className="relative aspect-video overflow-hidden rounded-xl border border-border/60 bg-muted/40">
-                    {video ? (
-                      <video
-                        src={video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="h-full w-full object-cover object-center"
-                      />
-                    ) : image && !hasImageError ? (
-                      <Image
-                        src={image}
-                        alt={title}
-                        width={900}
-                        height={506}
-                        onError={() => setHasImageError(true)}
-                        className="h-full w-full object-cover object-center"
-                      />
+                <div className="mb-4 flex items-start justify-between gap-4">
+                  <div>
+                    <h3
+                      id={modalTitleId}
+                      className="text-xl font-semibold tracking-tight text-card-foreground"
+                    >
+                      {activeModal === "skills" ? `${title} Skills` : title}
+                    </h3>
+                    {activeModal === "details" ? (
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Full project details
+                      </p>
                     ) : null}
                   </div>
-                )}
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label="Close modal"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
 
-                <Markdown className="max-w-full text-pretty text-sm leading-relaxed text-muted-foreground">
-                  {description}
-                </Markdown>
+                {activeModal === "details" ? (
+                  <div className="space-y-4">
+                    {(video || (image && !hasImageError)) && (
+                      <div className="relative aspect-video overflow-hidden rounded-xl border border-border/60 bg-muted/40">
+                        {video ? (
+                          <video
+                            src={video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="h-full w-full object-cover object-center"
+                          />
+                        ) : image && !hasImageError ? (
+                          <Image
+                            src={image}
+                            alt={title}
+                            width={900}
+                            height={506}
+                            onError={() => setHasImageError(true)}
+                            className="h-full w-full object-cover object-center"
+                          />
+                        ) : null}
+                      </div>
+                    )}
 
-                {links && links.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {links.map((item, idx) => (
-                      <Link
-                        href={item.href}
-                        key={`${item.type}-modal-${idx}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex"
-                      >
-                        <Badge className="flex items-center gap-1.5 rounded-lg border border-border bg-secondary/80 px-2.5 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary">
-                          <ProjectLinkIcon type={item.type} />
-                          {item.type}
-                        </Badge>
-                      </Link>
-                    ))}
+                    <Markdown className="max-w-full text-pretty text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </Markdown>
+
+                    {links && links.length > 0 ? (
+                      <div className="flex flex-wrap gap-2">
+                        {links.map((item, idx) => (
+                          <Link
+                            href={item.href}
+                            key={`${item.type}-modal-${idx}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex"
+                          >
+                            <Badge className="flex items-center gap-1.5 rounded-lg border border-border bg-secondary/80 px-2.5 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary">
+                              <ProjectLinkIcon type={item.type} />
+                              {item.type}
+                            </Badge>
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 ) : null}
-              </div>
-            ) : null}
 
-            <div
-              className={cn(
-                "flex flex-wrap gap-1.5",
-                activeModal === "details" && "mt-4",
-              )}
-            >
-              {tags.map((tag) => (
-                <Badge
-                  className="rounded-md border border-border/80 bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground shadow-2xs"
-                  variant="outline"
-                  key={`${title}-${tag}`}
+                <div
+                  className={cn(
+                    "flex flex-wrap gap-1.5",
+                    activeModal === "details" && "mt-4",
+                  )}
                 >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        </div>
-            ),
+                  {tags.map((tag) => (
+                    <Badge
+                      className="rounded-md border border-border/80 bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground shadow-2xs"
+                      variant="outline"
+                      key={`${title}-${tag}`}
+                    >
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </div>,
             document.body,
           )
         : null}
